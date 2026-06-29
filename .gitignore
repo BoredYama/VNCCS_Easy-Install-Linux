@@ -1,2 +1,25 @@
+# macOS
 .DS_Store
 **/.DS_Store
+
+# Windows installer files (not needed for Linux)
+ComfyUI-Easy-Install.bat
+Helper-CEI.zip
+Helper-CEI/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Config (user-specific)
+config

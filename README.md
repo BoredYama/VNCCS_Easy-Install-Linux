@@ -24,7 +24,8 @@
 
 # VNCCS Easy Install
 
-Portable Windows installer for **VNCCS - Visual Novel Character Creation Suite** on **ComfyUI**.
+Portable installer for **VNCCS - Visual Novel Character Creation Suite** on **ComfyUI**.
+Windows & Linux supported.
 
 [VNCCS GitHub](https://github.com/AHEKOT/ComfyUI_VNCCS) |
 [VNCCS Utils GitHub](https://github.com/AHEKOT/ComfyUI_VNCCS_Utils) 
@@ -33,7 +34,7 @@ Portable Windows installer for **VNCCS - Visual Novel Character Creation Suite**
 
 ## What This Is
 
-VNCCS Easy Install is a ready-to-run ComfyUI package focused on one job: getting you into the VNCCS character production pipeline with as little setup friction as possible.
+VNCCS Easy Install is a ready-to-run ComfyUI package focused on one job: getting you into the VNCCS character production pipeline with as little setup friction as possible. On Windows it provides a portable ComfyUI bundle; on Linux it integrates with your existing ComfyUI + conda setup.
 
 VNCCS is not just another workflow for creating a single consistent image. It is a full visual novel character creation system: create a character, clone an existing character, design clothing, generate emotion sets, manage poses, produce sprites, and keep the results organized in a reusable character library.
 
@@ -140,6 +141,59 @@ Character Cloner and the clothing wizard can also use Qwen2.5-VL helper GGUF fil
 6. Keep NVIDIA drivers up to date.
 
 After setup, launch ComfyUI with `Start ComfyUI.bat` or use the EZi Desktop launcher.
+
+## Linux Installation
+
+### Prerequisites
+
+- **Conda / Miniconda / Mambaforge** with an environment that has ComfyUI and PyTorch installed.
+- **Git** (`sudo apt install git` / `sudo dnf install git` / `sudo pacman -S git`).
+- **NVIDIA GPU** with up-to-date drivers and CUDA, **or AMD GPU** with ROCm installed.
+
+### Quick Start
+
+```bash
+# 1. Clone this repository
+git clone https://github.com/BoredYama/VNCCS_Easy-Install-Linux.git
+cd VNCCS_Easy-Install-Linux
+
+# 2. Run the installer (auto-activates your conda env)
+./install-vnccs.sh
+
+# 3. Launch ComfyUI
+./start-comfyui.sh
+```
+
+### What the Installer Does
+
+- Activates your conda environment (default: `comfy`).
+- Asks for your ComfyUI path and confirms it.
+- **Detects already-installed nodes** and skips them — only missing nodes are cloned.
+- Clones all required VNCCS custom nodes into `<ComfyUI>/custom_nodes/`.
+- Installs Python dependencies for each node.
+- Installs GPU-specific packages (NVIDIA CUDA or AMD ROCm).
+- Saves your configuration to `~/.config/vnccs-easy-install/config`.
+
+### Available Scripts
+
+| Script | Purpose |
+|---|---|
+| `install-vnccs.sh` | Install VNCCS nodes and dependencies |
+| `start-comfyui.sh` | Activate conda and launch ComfyUI |
+| `update-vnccs.sh` | Update ComfyUI and all custom nodes |
+
+### GPU Support
+
+| GPU | Package | Notes |
+|---|---|---|
+| NVIDIA (CUDA) | `onnxruntime-gpu`, `triton`, `llama-cpp-python` | Standard CUDA build |
+| AMD (ROCm) | `onnxruntime-rocm`, `triton`, `llama-cpp-python` (HIP) | Built with `-DGGML_HIPBLAS=on` |
+| CPU only | `onnxruntime`, `llama-cpp-python` | Fallback if no GPU detected |
+
+### Configuration
+
+After installation, config is saved at `~/.config/vnccs-easy-install/config`. The start and update scripts read from this file. You can edit it manually if your paths change.
+
 
 ## Useful Add-ons
 
